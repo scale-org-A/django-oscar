@@ -1,0 +1,46 @@
+========================================
+Oscar 4.3 release notes
+========================================
+
+:release: unreleased
+
+.. contents::
+    :local:
+    :depth: 1
+
+
+.. _backwards_incompatible_in_4.3:
+
+Backwards incompatible changes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- The ``OSCAR_MAX_BULK_INTERMEDIATE_IDS`` setting has been removed. The limit on
+  how many objects a two-step (intermediate) bulk action may apply to is now
+  controlled by ``OSCAR_MAX_BULK_SELECTION`` (default ``None``, i.e. no limit).
+  If you set ``OSCAR_MAX_BULK_INTERMEDIATE_IDS`` in your project settings, rename
+  it to ``OSCAR_MAX_BULK_SELECTION``.
+
+- ``AttributeOption`` is now ordered by default: by its new ``display_order``, then
+  in the order the options were created in. Existing options keep their order.
+  A ``.values_list(...).distinct()`` on ``AttributeOption`` now also takes the
+  ordering columns into account.
+
+- ``OSCAR_SLUG_BLACKLIST`` entries now only match whole words of a slug. With
+  ``['a']``, ``banana-split`` is no longer turned into ``banansplit``. Newly
+  generated slugs can differ from those of earlier releases.
+
+
+.. _new_in_4.3:
+
+What's new in Oscar 4.3
+~~~~~~~~~~~~~~~~~~~~~~~
+
+- Variant axes — A parent product can declare the attributes that tell its
+  variants apart, such as colour and size. Its product page then shows a selection
+  for each of them instead of one list of variants. Projects that override the
+  variants tab of the product dashboard need to add the new partials to it, see
+  :doc:`/howto/how_to_use_variant_axes`.
+- A new setting, ``OSCAR_VARIANT_AXES_MAX_CHILDREN``, limits the number of
+  variants a parent can have for its product page to show variant axes.
+- Display order for attribute options — Attribute options have a
+  ``display_order``, which is set on the option group form in the dashboard.
